@@ -11,41 +11,20 @@ namespace AvoloniaSecondProject1.Views
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new MainWindowViewModel();
+            a_menya_bili_v_detstve.Content = new Users();
         }
 
-        private async void DataGrid_DoubleTapped(object? sender, Avalonia.Input.TappedEventArgs e)
+        private async void Button_click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            var selectedUser = MainDataGridUsers.SelectedItem as User;
-
-            if (selectedUser == null) return;
-
-            UserVaribleData.selectedUserInMainWindow = selectedUser;
-
-            var createAndChangeUserWindow = new CreateAndChangeUser();
-            await createAndChangeUserWindow.ShowDialog(this);
-
-            var viewModel = DataContext as MainWindowViewModel;
-            viewModel.RefreshData();
 
         }
-
-        private async void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private async void Button_click2(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            UserVaribleData.selectedUserInMainWindow = null;
 
-            var createAndChangeUserWindow = new CreateAndChangeUser();
-            await createAndChangeUserWindow.ShowDialog(this);
-
-            var viewModel = DataContext as MainWindowViewModel;
-            viewModel.RefreshData();
         }
-
-
-        private async void Button_Click_1(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private async void Button_click3(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            var loginsPageOpen = new LoginsPage();
-            await loginsPageOpen.ShowDialog(this);
+
         }
 
     }
